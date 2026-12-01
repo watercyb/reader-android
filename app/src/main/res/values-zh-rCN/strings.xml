@@ -256,6 +256,8 @@
     <string name="empty_page_text">探索网络，享受浏览乐趣。</string>
     <string name="empty_page_hint">输入网址或搜索内容以开始浏览。</string>
     <string name="invalid_content">无法打开此内容。</string>
+    <string name="error_title_chrome">需要更新 Chrome</string>
+    <string name="error_text_chrome">Chrome 版本过旧或尚未安装。请安装或更新 Chrome，以确保应用正常运行。</string>
 
 
 </resources>

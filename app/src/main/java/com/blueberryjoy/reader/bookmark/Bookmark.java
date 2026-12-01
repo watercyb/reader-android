@@ -309,7 +309,7 @@ public class Bookmark extends AppCompatActivity {
         adView.setAdListener(new AdListener() {
             @Override
             public void onAdFailedToLoad(@NonNull LoadAdError adError) {
-                Message.log("Ad failed to load: " + adError.getMessage());
+                Message.logErr("Ad failed to load: " + adError.getMessage());
             }
 
             @Override

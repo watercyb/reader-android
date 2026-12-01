@@ -44,4 +44,11 @@ public class Message {
             LogList.appendToInternalFile(str);
         }
     }
+
+    public static void logErr(@NonNull String str) {
+        if (BuildConfig.DEBUG) {
+            Log.w("testLog", "Error: "+str);
+            LogList.appendToInternalFile(str);
+        }
+    }
 }

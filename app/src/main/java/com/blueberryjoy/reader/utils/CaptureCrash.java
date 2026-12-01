@@ -54,7 +54,7 @@ public class CaptureCrash implements Thread.UncaughtExceptionHandler {
             printFullStackTrace(e, outputStreamWriter);
             outputStreamWriter.close();
         } catch (IOException err) {
-            Message.log("CrashLog: " + err);
+            Message.logErr("CrashLog: " + err);
         }
     }
 

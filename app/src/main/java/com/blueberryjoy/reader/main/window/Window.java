@@ -376,7 +376,7 @@ public class Window {
             @Override
             @JavascriptInterface
             public void onError(String data) {
-                Message.log("Page error: " + data);
+                Message.logErr("Page error: " + data);
             }
 
             @Override

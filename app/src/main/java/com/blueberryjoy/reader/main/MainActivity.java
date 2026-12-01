@@ -70,6 +70,7 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import androidx.webkit.WebViewFeature;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -244,6 +245,8 @@ public class MainActivity extends AppCompatActivity {
         initializeWebViewReading();
         initializeRecyclerViewHistory();
         showTips();
+
+        checkWebview();
     }
 
     @Override
@@ -827,7 +830,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
             }
-        }, error -> Message.log("Main message listener: " + error));
+        }, error -> Message.logErr("Main message listener: " + error));
     }
 
     private void initializeSearchBar() {
@@ -955,7 +958,6 @@ public class MainActivity extends AppCompatActivity {
                 JavaScriptHandler.scrollTo(getCurrentWebView(), scrollHeight);
                 switchScrollButton(false);
             } else {
-                Message.log("Should not reach here.");
                 scrollToCurrentText(getCurrentWebView(), true);
             }
         });
@@ -1662,6 +1664,16 @@ public class MainActivity extends AppCompatActivity {
     private String getUrlFromShareIntent(Intent intent) {
         if (intent == null) return null;
         return intent.getStringExtra("shared_url");
+    }
+
+    private void checkWebview() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(MainActivity.this);
+            alertDialogBuilder.setTitle(getString(R.string.error_title_chrome)).setMessage(getString(R.string.error_text_chrome)).setCancelable(false).setPositiveButton(getString(R.string.button_close), (dialog, id) -> {
+            });
+            AlertDialog alertDialog = alertDialogBuilder.create();
+            alertDialog.show();
+        }
     }
 
     //test code

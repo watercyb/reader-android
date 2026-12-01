@@ -31,7 +31,7 @@ class SQLiteHistory(private val dao: HistoryDao) {
                 }
             }
         } catch (e: Exception) {
-            Message.log("SQLite Error: $e")
+            Message.logErr("SQLite Error: $e")
         }
         histories
     }
@@ -43,7 +43,7 @@ class SQLiteHistory(private val dao: HistoryDao) {
                 val id: Long = dao.insert(history)
                 history.id = id.toInt()
             } catch (e: Exception) {
-                Message.log("SQLite Error: $e")
+                Message.logErr("SQLite Error: $e")
             }
             history
         }
@@ -54,7 +54,7 @@ class SQLiteHistory(private val dao: HistoryDao) {
                 dao.insert(History(historyURL.url, historyURL.title, historyURL.timestamp))
             historyURL.id = id.toInt()
         } catch (e: Exception) {
-            Message.log("SQLite Error: $e")
+            Message.logErr("SQLite Error: $e")
         }
     }
 

@@ -268,5 +268,7 @@
     <string name="empty_page_text">Discover and enjoy the web.</string>
     <string name="empty_page_hint">Enter a URL or search to get started.</string>
     <string name="invalid_content">This content can\'t be opened.</string>
+    <string name="error_title_chrome">Chrome Update Required</string>
+    <string name="error_text_chrome">Chrome is outdated or not installed. Please install or update Chrome to ensure the app works properly.</string>
     <!-- Strings used for fragments for navigation -->
 </resources>

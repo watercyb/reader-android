@@ -58,7 +58,7 @@ object BrowsingHistory : ViewModel() {
                 val historyTokenMap = historyTokens.addAll(historyURLMap)
                 historyTrie.addAll(historyTokenMap)
                 val end = System.currentTimeMillis()
-                Message.log("Initialize: ${end - start}, URLs: ${historyURLMap.size}")
+                //Message.log("Initialize: ${end - start}, URLs: ${historyURLMap.size}")
             }
         }
     }
