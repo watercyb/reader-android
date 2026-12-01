@@ -141,7 +141,7 @@ if (typeof window.pageReader === "undefined") {
                         return;
                     }
                     if (this.newlineTags.has(node.tagName)) this.hasLineBreaker = true;
-                    if (this.isVisibleNew(node)) {
+                    if (this.isVisible(node)) {
                         node.childNodes.forEach((child) => {
                             this.processNodeForReading(child);
                             if (this.newlineTags.has(child.tagName))
@@ -155,53 +155,10 @@ if (typeof window.pageReader === "undefined") {
         }
         isVisible(element) {
             try {
-                if (element === null || element.tagName === "A") return true;
-                const style = window.getComputedStyle(element);
-                const rect = element.getBoundingClientRect();
-
-                const visibleStyle =
-                    style.width !== "0px" &&
-                    style.height !== "0px" &&
-                    style.opacity !== "0" &&
-                    style.display !== "none" &&
-                    style.visibility !== "hidden" &&
-                    rect.width !== 0 &&
-                    rect.height !== 0;
-
-                if (!visibleStyle) return false;
-
-                const docWidth = Math.max(
-                    document.documentElement.scrollWidth,
-                    document.body.scrollWidth,
-                );
-                const docHeight = Math.max(
-                    document.documentElement.scrollHeight,
-                    document.body.scrollHeight,
-                );
-
-                const elementTop = rect.top + window.scrollY;
-                const elementLeft = rect.left + window.scrollX;
-                const elementBottom = elementTop + rect.height;
-                const elementRight = elementLeft + rect.width;
-
-                const outOfPage =
-                    elementBottom < 0 ||
-                    elementRight < 0 ||
-                    elementTop > docHeight ||
-                    elementLeft > docWidth;
-
-                return !outOfPage;
-            } catch (err) {
-                throw new Error("isVisible: " + err.message);
-            }
-        }
-        isVisibleNew(element) {
-            try {
-                if (!element || element.nodeType !== Node.ELEMENT_NODE) {
+                if (!element || element.nodeType !== Node.ELEMENT_NODE)
                     return false;
-                }
+                /* Check this element and all its ancestors.
                 let current = element;
-                /* Check this element and all its ancestors. */
                 while (current && current.nodeType === Node.ELEMENT_NODE) {
                     const style = window.getComputedStyle(current);
                     if (
@@ -214,11 +171,11 @@ if (typeof window.pageReader === "undefined") {
                         return false;
                     }
                     current = current.parentElement;
-                }
+                } */
                 /* display: contents has no box of its own. */
                 const style = window.getComputedStyle(element);
                 if (style.display === "contents") {
-                    return Array.from(element.children).some(this.isVisibleNew);
+                    return Array.from(element.children).some(this.isVisible);
                 }
                 /* getClientRects handles inline elements and fragmented layout. */
                 const rects = element.getClientRects();
@@ -244,7 +201,7 @@ if (typeof window.pageReader === "undefined") {
                 }
                 return false;
             } catch (err) {
-                throw new Error("isVisibleNew: " + err.message);
+                throw new Error("isVisible: " + err.message);
             }
         }
         hasLineBreak(previousNode, nextNode) {

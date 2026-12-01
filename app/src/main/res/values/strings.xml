@@ -267,5 +267,6 @@
     <string name="empty_page_text_private_2">browsing history.</string>
     <string name="empty_page_text">Discover and enjoy the web.</string>
     <string name="empty_page_hint">Enter a URL or search to get started.</string>
+    <string name="invalid_content">This content can\'t be opened.</string>
     <!-- Strings used for fragments for navigation -->
 </resources>

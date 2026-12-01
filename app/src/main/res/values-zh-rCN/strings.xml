@@ -255,6 +255,7 @@
     <string name="empty_page_text_private_2">历史记录。</string>
     <string name="empty_page_text">探索网络，享受浏览乐趣。</string>
     <string name="empty_page_hint">输入网址或搜索内容以开始浏览。</string>
+    <string name="invalid_content">无法打开此内容。</string>
 
 
 </resources>

@@ -379,11 +379,16 @@ public class Bookmark extends AppCompatActivity {
         @SuppressLint("InflateParams") View menuView = inflater.inflate(R.layout.popup_url_menu, null);
         PopupWindow popupWindow = new PopupWindow(menuView, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
         String url = bookmarkItem.getLink();
-        menuView.findViewById(R.id.textCopyUrl).setOnClickListener(view -> {
-            ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-            clipboard.setPrimaryClip(ClipData.newPlainText("URL", url));
-            popupWindow.dismiss();
-        });
+        if (!url.startsWith("file:")) {
+            menuView.findViewById(R.id.textCopyUrl).setOnClickListener(view -> {
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                clipboard.setPrimaryClip(ClipData.newPlainText("URL", url));
+                popupWindow.dismiss();
+            });
+        } else {
+            menuView.findViewById(R.id.textCopyUrl).setVisibility(View.GONE);
+            menuView.findViewById(R.id.textCopyUrlBorder).setVisibility(View.GONE);
+        }
         menuView.findViewById(R.id.textOpen).setOnClickListener(view -> {
             openUrl(originalIndex, false);
             popupWindow.dismiss();

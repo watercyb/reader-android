@@ -132,7 +132,6 @@ public class Window {
             if (webViewUrl == null) {
                 webView.loadUrl(url);
                 setLoadingState(1);
-                Message.log("Cannot load page state, load url instead.");
             }
         }
     }
@@ -237,15 +236,6 @@ public class Window {
 
     @Nullable
     public JSONArray getPageIdx() {
-        if (idx >= 0 && idx < readingIdxToPageIdx.size()) {
-            return readingIdxToPageIdx.get(idx);
-        } else {
-            return null;
-        }
-    }
-
-    @Nullable
-    public JSONArray getPageIdx(int idx) {
         if (idx >= 0 && idx < readingIdxToPageIdx.size()) {
             return readingIdxToPageIdx.get(idx);
         } else {
@@ -641,7 +631,6 @@ public class Window {
 
             int[] position = ((MyWebView) v).getTouchedPosition();
             JavaScriptHandler.getElementAndClickableByPosition(webView, position[2], position[3], result -> {
-                Message.log("result: " + result);
                 int idx;
                 boolean isLink;
                 String link;

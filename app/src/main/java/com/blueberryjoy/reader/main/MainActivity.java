@@ -228,7 +228,7 @@ public class MainActivity extends AppCompatActivity {
         initializeViewsAndClasses();
 
         initializeSQLite();
-        initializeWindowList();
+        initializeWindowList(getUrlFromShareIntent(getIntent()));
         BrowsingHistory.INSTANCE.initialize();
         initializePermissions();
         initializeTextView();
@@ -284,6 +284,21 @@ public class MainActivity extends AppCompatActivity {
         if (windowToRemove != null) {
             windowToRemove.remove();
             windowToRemove = null;
+        }
+    }
+
+    @Override
+    public void onNewIntent(@NonNull Intent intent) {
+        super.onNewIntent(intent);
+        String url = getUrlFromShareIntent(intent);
+        if (url != null) {
+            if (!url.isEmpty()) {
+                if (isReadingMode) readingModeSwitch();
+                sendStopReadingAndClearNotification();
+                WindowList.createAndInsert(url, 0, true, false);
+            } else {
+                Message.toastErr(getString(R.string.invalid_content));
+            }
         }
     }
 
@@ -1218,7 +1233,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void initializeWindowList() {
+    private void initializeWindowList(String url) {
         MainActivityProvider mainActivityProvider = new MainActivityProvider() {
             @NonNull
             @Override
@@ -1368,7 +1383,12 @@ public class MainActivity extends AppCompatActivity {
             }
         };
 
-        WindowList.initializeWindowList(mainActivityProvider, windowListener);
+        if (url != null && url.isEmpty()) {
+            Message.toastErr(getString(R.string.invalid_content));
+            url = null;
+        }
+
+        WindowList.initializeWindowList(mainActivityProvider, windowListener, url);
     }
 
     private void recycleViewWindowsShow() {
@@ -1637,6 +1657,11 @@ public class MainActivity extends AppCompatActivity {
         } else {
             params.setScrollFlags(0);
         }
+    }
+
+    private String getUrlFromShareIntent(Intent intent) {
+        if (intent == null) return null;
+        return intent.getStringExtra("shared_url");
     }
 
     //test code
