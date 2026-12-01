@@ -28,8 +28,8 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-        versionCode = 26112401
-        versionName = "1.6.3"
+        versionCode = 26113001
+        versionName = "1.6.4"
     }
 
     buildTypes {
