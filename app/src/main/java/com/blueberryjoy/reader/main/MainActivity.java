@@ -415,6 +415,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void readingMode() {
+        if (getCurrentWebView().getUrl() == null) return;
         if (!WindowList.isLoadedText()) WindowList.getArrFromPage(false, false, false, -1, -1, -1);
         MyWebView webView = WindowList.getWebView();
 
@@ -656,7 +657,13 @@ public class MainActivity extends AppCompatActivity {
             }));
         }
 
-        //Test if (BuildConfig.DEBUG) {listViewItemList.add(new ListViewItem("test", (item, isLongClick) -> {}));}
+        //Test
+        if (BuildConfig.DEBUG) {
+            listViewItemList.add(new ListViewItem("test", (item, isLongClick) -> {
+                String url = getCurrentWebView().getUrl();
+                Message.log("Null: " + (url == null));
+            }));
+        }
 
         LayoutInflater layoutInflater = (LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
@@ -1235,7 +1242,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void initializeWindowList(String url) {
+    private void initializeWindowList(@Nullable String url) {
         MainActivityProvider mainActivityProvider = new MainActivityProvider() {
             @NonNull
             @Override
@@ -1661,7 +1668,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private String getUrlFromShareIntent(Intent intent) {
+    private String getUrlFromShareIntent(@Nullable Intent intent) {
         if (intent == null) return null;
         return intent.getStringExtra("shared_url");
     }
