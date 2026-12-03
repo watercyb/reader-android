@@ -44,7 +44,7 @@
     <string name="button_cancel">Cancel</string>
     <string name="bookmark_title_import">Import bookmarks</string>
     <string name="error_title_no_tts">No TTS engine is found</string>
-    <string name="error_text_no_tts">Please download Speech Recognition &#038; Synthesis from Play Store.</string>
+
     <string name="button_close">Close</string>
     <string name="error_title_ssl">SSL Certificate Error</string>
     <string name="error_text_ssl">An issue with the SSL certificate of this website has detected. This may indicate that the site is not secure, and any information you enter could be at risk.</string>
@@ -270,5 +270,6 @@
     <string name="invalid_content">This content can\'t be opened.</string>
     <string name="error_title_chrome">Chrome Update Required</string>
     <string name="error_text_chrome">Chrome is outdated or not installed. Please install or update Chrome to ensure the app works properly.</string>
+    <string name="error_text_no_tts">Please install <b>Speech Recognition &amp; Synthesis</b> from Google Play, or install another third-party text-to-speech engine.</string>
     <!-- Strings used for fragments for navigation -->
 </resources>

@@ -40,6 +40,8 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
 
+import java.util.List;
+
 public class VoiceSetting extends AppCompatActivity {
     private RecyclerView voices;
     private TextView textView;
@@ -210,7 +212,8 @@ public class VoiceSetting extends AppCompatActivity {
     }
 
     private void initializeVoiceList() {
-        textView.setText(ReaderSettings.getVoice());
+        if (!TextToSpeechManager.getVoiceList().isEmpty())
+            textView.setText(TextToSpeechManager.getVoice());
         voices.setLayoutManager(new LinearLayoutManager(this));
         recyclerViewAdapter = getRecyclerViewAdapter();
         voices.setAdapter(recyclerViewAdapter);
@@ -236,14 +239,21 @@ public class VoiceSetting extends AppCompatActivity {
         if (recyclerViewAdapter == null) {
             initializeVoiceList();
         } else {
-            textView.setText(ReaderSettings.getVoice());
+            textView.setText(TextToSpeechManager.getVoice());
             recyclerViewAdapter.update();
             voices.scrollToPosition(recyclerViewAdapter.getVoiceIdx());
         }
     }
 
     private void updateSpinner() {
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, TextToSpeechManager.getEngineList());
+        List<String> engineList = TextToSpeechManager.getEngineList();
+        if (engineList.isEmpty()) {
+            AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(VoiceSetting.this);
+            alertDialogBuilder.setTitle(getString(R.string.error_title_no_tts)).setMessage(getText(R.string.error_text_no_tts)).setCancelable(false).setPositiveButton(getString(R.string.button_close), (dialog, id) -> finish());
+            AlertDialog alertDialog = alertDialogBuilder.create();
+            alertDialog.show();
+        }
+        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, engineList);
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override

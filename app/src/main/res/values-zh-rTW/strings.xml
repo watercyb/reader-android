@@ -35,7 +35,7 @@
     <string name="button_cancel">取消</string>
     <string name="bookmark_title_import">匯入書籤</string>
     <string name="error_title_no_tts">沒有找到TTS引擎</string>
-    <string name="error_text_no_tts">請下載Speech Recognition &#038; Synthesis。</string>
+
     <string name="button_close">關閉</string>
     <string name="error_title_ssl">SSL憑證錯誤</string>
     <string name="error_text_ssl">已偵測到該網站的SSL憑證存在問題。 這可能表示該網站不安全，您輸入的任何資訊都可能面臨風險。</string>
@@ -260,6 +260,7 @@
     <string name="invalid_content">無法開啟此內容。</string>
     <string name="error_title_chrome">需要更新 Chrome</string>
     <string name="error_text_chrome">Chrome 版本過舊或尚未安裝。請安裝或更新 Chrome，以確保應用程式正常運作。</string>
+    <string name="error_text_no_tts">請從 Google Play 安裝<b>語音辨識與合成服務</b>，或安裝其他第三方文字轉語音引擎。</string>
 
 
 </resources>

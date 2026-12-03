@@ -14,6 +14,7 @@ import com.blueberryjoy.reader.main.utils.ContentText;
 import com.blueberryjoy.reader.settings.ReaderSettings;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class TextToSpeechManager {
@@ -25,6 +26,7 @@ public class TextToSpeechManager {
     public static final String UTTERANCE_SYSTEM = "utterance_system";
     public static final String UTTERANCE_TEXT = "utterance_text";
     private static boolean isSystemTTS = false;
+    private static final HashMap<String, String> voiceNames = new HashMap<>();
 
     //Initialized from ReaderForeground.
     public static void initial(@NonNull OnUtteranceProgressListener onUtteranceProgressListener) {
@@ -47,6 +49,9 @@ public class TextToSpeechManager {
                 isSystemTTS = utteranceId.equals(UTTERANCE_SYSTEM);
             }
         };
+
+        voiceNames.clear();
+
         initializeTTSEngine();
         initializeTTS();
     }
@@ -84,7 +89,10 @@ public class TextToSpeechManager {
             voiceList.addAll(tts.getVoices());
             String voiceName = ReaderSettings.getVoiceName();
             for (Voice voice : voiceList) {
-                if (voice.getName().equals(voiceName)) tts.setVoice(voice);
+                if (voice.getName().equals(voiceName)) {
+                    tts.setVoice(voice);
+                    voiceNames.put(ReaderSettings.getTTSEngine(), voice.getName());
+                }
             }
         }
     }
@@ -93,8 +101,25 @@ public class TextToSpeechManager {
         if (tts == null || idx < 0 || idx >= voiceList.size()) return "";
         Voice voice = voiceList.get(idx);
         tts.setVoice(voice);
+        voiceNames.put(ReaderSettings.getTTSEngine(), voice.getName());
         ReaderSettings.saveVoice(tts.getVoice().getName());
         return tts.getVoice().getName();
+    }
+
+    private static void setVoice(String prefix) {
+        if (tts == null || voiceList.isEmpty()) return;
+        for (Voice voice : voiceList) {
+            if (voice.getName().startsWith(prefix)) {
+                tts.setVoice(voice);
+                voiceNames.put(ReaderSettings.getTTSEngine(), voice.getName());
+                ReaderSettings.saveVoice(tts.getVoice().getName());
+                return;
+            }
+        }
+        Voice voice = voiceList.get(0);
+        tts.setVoice(voice);
+        voiceNames.put(ReaderSettings.getTTSEngine(), voice.getName());
+        ReaderSettings.saveVoice(tts.getVoice().getName());
     }
 
     @NonNull
@@ -157,7 +182,8 @@ public class TextToSpeechManager {
                 if (state == TextToSpeech.SUCCESS) {
                     TextToSpeechManager.setVoiceList();
                     ReaderSettings.saveEngine(engine);
-                    setVoice(0);
+                    String name = voiceNames.getOrDefault(engine, "en");
+                    setVoice(name);
                     setTTSListener();
                     onTTSInitializedListener.onTTSInitialized();
                 }
@@ -183,6 +209,11 @@ public class TextToSpeechManager {
 
     public static void shutdown() {
         if (tts != null) tts.shutdown();
+    }
+
+    public static String getVoice() {
+        if (tts != null) return tts.getVoice().getName();
+        return "";
     }
 
     public interface OnTTSInitializedListener {
