@@ -16,7 +16,6 @@ import com.blueberryjoy.reader.main.webview.MyWebView;
 import com.blueberryjoy.reader.sqlite.page.Page;
 import com.blueberryjoy.reader.main.recyclerview.WindowsRecyclerViewItems;
 import com.blueberryjoy.reader.main.recyclerview.WindowsRecyclerViewNode;
-import com.blueberryjoy.reader.utils.Message;
 
 import org.json.JSONArray;
 
@@ -35,7 +34,7 @@ public class WindowList {
     private static CountDownTimer updatePositionTimer;
     private static boolean isInForeground = true;
 
-    public static void initializeWindowList(@NonNull MainActivityProvider mainActivityProvider, @NonNull WindowListener WindowListener, String url) {
+    public static void initializeWindowList(@NonNull MainActivityProvider mainActivityProvider, @NonNull WindowListener WindowListener, @Nullable String url) {
         WindowList.mainActivityProvider = mainActivityProvider;
         WindowList.WindowListener = WindowListener;
         SQLitePage.getPages((pages) -> {

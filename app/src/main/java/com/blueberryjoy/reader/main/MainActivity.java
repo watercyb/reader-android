@@ -660,8 +660,6 @@ public class MainActivity extends AppCompatActivity {
         //Test
         if (BuildConfig.DEBUG) {
             listViewItemList.add(new ListViewItem("test", (item, isLongClick) -> {
-                String url = getCurrentWebView().getUrl();
-                Message.log("Null: " + (url == null));
             }));
         }
 
@@ -735,7 +733,7 @@ public class MainActivity extends AppCompatActivity {
     private void errorFromReader(int e) {
         if (e == MessageReader.ACTION_ERROR_TTS) {
             AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(MainActivity.this);
-            alertDialogBuilder.setTitle(getString(R.string.error_title_no_tts)).setMessage(getString(R.string.error_text_no_tts)).setCancelable(false).setPositiveButton(getString(R.string.button_close), (dialog, id) -> {
+            alertDialogBuilder.setTitle(getString(R.string.error_title_no_tts)).setMessage(getText(R.string.error_text_no_tts)).setCancelable(false).setPositiveButton(getString(R.string.button_close), (dialog, id) -> {
             });
             AlertDialog alertDialog = alertDialogBuilder.create();
             alertDialog.show();

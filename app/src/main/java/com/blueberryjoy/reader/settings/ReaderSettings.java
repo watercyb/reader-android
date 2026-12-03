@@ -64,7 +64,7 @@ public class ReaderSettings {
         voiceName = sharedPref.getString("voiceName", "en-US-language");
         voiceSpeed = sharedPref.getFloat("voiceSpeed", 1);
         voicePitch = sharedPref.getFloat("voicePitch", 1);
-        TTSEngine = sharedPref.getString("TTSEngine", "");
+        TTSEngine = sharedPref.getString("TTSEngine", "com.google.android.tts");
         isShowReadingText = sharedPref.getBoolean("isShowReadingText", false);
         isShowContentInNotification = sharedPref.getBoolean("isShowContentInNotification", true);
         isStopWhenAudioFocusChanged = sharedPref.getBoolean("isStopWhenAudioFocusChanged", true);
@@ -99,12 +99,16 @@ public class ReaderSettings {
         App.Companion.getAppContext().getSharedPreferences("data", 0).edit().putString("voiceName", voiceName).apply();
     }
 
+
+    //TODO
+    /*
     @NonNull
     public static String getVoice() {
         if (voiceName == null)
             voiceName = App.Companion.getAppContext().getSharedPreferences("data", MODE_PRIVATE).getString("voiceName", "en-US-language");
         return voiceName;
     }
+    */
 
     public static float getSpeed() {
         return ReaderSettings.voiceSpeed;

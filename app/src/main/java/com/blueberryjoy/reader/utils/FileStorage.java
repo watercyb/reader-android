@@ -588,6 +588,7 @@ public class FileStorage {
         }
     }
 
+    @NonNull
     public static String getUrlFromDownloadedFile(String filename) {
         try {
             File file = new File(dir + "/downloads/" + filename);

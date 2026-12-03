@@ -31,7 +31,6 @@ import com.blueberryjoy.reader.R;
 import com.blueberryjoy.reader.main.utils.JavaScriptHandler;
 import com.blueberryjoy.reader.main.window.WindowList;
 import com.blueberryjoy.reader.utils.FileStorage;
-import com.blueberryjoy.reader.utils.Message;
 
 import org.json.JSONException;
 import org.json.JSONObject;

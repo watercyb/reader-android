@@ -21,7 +21,6 @@ import com.blueberryjoy.reader.App
 import com.blueberryjoy.reader.R
 import com.blueberryjoy.reader.sqlite.SQLite
 import com.blueberryjoy.reader.sqlite.history.SQLiteHistory
-import com.blueberryjoy.reader.utils.Message
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
