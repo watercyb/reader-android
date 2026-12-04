@@ -17,12 +17,10 @@ public class ContentText {
         if (s == null || s.length() < threshold)
             return s;
 
-        // 1. Compress repeated sequences separated by delimiters.
-        //s = replaceSeparatedSequences(s, threshold, Pattern.compile(String.format("(.{1,}?)(?:\\1){%s,}", threshold - 1), Pattern.DOTALL));
+        // 1. Compress repeated adjacent sequences.
         s = replaceAdjacentSequences(s, threshold, Pattern.compile(String.format("(.{1,}?)(?:\\1){%s,}", threshold - 1), Pattern.DOTALL));
 
-        // 2. Compress repeated adjacent sequences.
-        //s = replaceAdjacentSequences(s, threshold, Pattern.compile(String.format("(.{2,}?)(?:[,，、\\s]+\\1){%s,}", threshold - 1), Pattern.DOTALL));
+        // 2. Compress repeated sequences separated by delimiters.
         s = replaceSeparatedSequences(s, threshold, Pattern.compile(String.format("(.{2,}?)(?:[,，、\\s]+\\1){%s,}", threshold - 1), Pattern.DOTALL));
 
         return s;
