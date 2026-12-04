@@ -4,11 +4,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.blueberryjoy.reader.settings.ReaderSettings;
+import com.blueberryjoy.reader.utils.Message;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class ContentText {
+
     @Nullable
     public static String compressRepeatsRegex(@Nullable String s) {
         int threshold = ReaderSettings.getReduceRepeatText();
@@ -16,10 +18,12 @@ public class ContentText {
             return s;
 
         // 1. Compress repeated sequences separated by delimiters.
-        s = replaceSeparatedSequences(s, threshold, Pattern.compile(String.format("(.{1,}?)(?:\\1){%s,}", threshold - 1), Pattern.DOTALL));
+        //s = replaceSeparatedSequences(s, threshold, Pattern.compile(String.format("(.{1,}?)(?:\\1){%s,}", threshold - 1), Pattern.DOTALL));
+        s = replaceAdjacentSequences(s, threshold, Pattern.compile(String.format("(.{1,}?)(?:\\1){%s,}", threshold - 1), Pattern.DOTALL));
 
         // 2. Compress repeated adjacent sequences.
-        s = replaceAdjacentSequences(s, threshold, Pattern.compile(String.format("(.{2,}?)(?:[,，、\\s]+\\1){%s,}", threshold - 1), Pattern.DOTALL));
+        //s = replaceAdjacentSequences(s, threshold, Pattern.compile(String.format("(.{2,}?)(?:[,，、\\s]+\\1){%s,}", threshold - 1), Pattern.DOTALL));
+        s = replaceSeparatedSequences(s, threshold, Pattern.compile(String.format("(.{2,}?)(?:[,，、\\s]+\\1){%s,}", threshold - 1), Pattern.DOTALL));
 
         return s;
     }
@@ -73,6 +77,10 @@ public class ContentText {
             }
 
             String matched = matcher.group();
+
+            if (matched.matches("\\d{1,10}")) {
+                continue;
+            }
 
             int unitLength = unit.codePointCount(0, unit.length());
             int matchedLength =
