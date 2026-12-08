@@ -50,17 +50,17 @@ An Android application that turns web pages into spoken content using text-to-sp
 <table>
   <tr>
     <td align="center">
-      <img src="images/main.png" width="200" alt="Main browsing screen" />
+      <img src="images/main.png" height="350" alt="Main browsing screen" />
       <br />
       <b>Main Screen</b>
     </td>
     <td align="center">
-      <img src="images/tabs.png" width="200" alt="Multi-tab management" />
+      <img src="images/tabs.png" height="350" alt="Multi-tab management" />
       <br />
       <b>Tab Management</b>
     </td>
     <td align="center">
-      <img src="images/urls.png" width="200" alt="URL input and suggestions" />
+      <img src="images/urls.png" height="350" alt="URL input and suggestions" />
       <br />
       <b>Smart Address Bar</b>
     </td>
@@ -72,12 +72,12 @@ An Android application that turns web pages into spoken content using text-to-sp
 <table>
   <tr>
     <td align="center">
-      <img src="images/bookmarks.png" width="200" alt="Bookmarks screen" />
+      <img src="images/bookmarks.png" height="350" alt="Bookmarks screen" />
       <br />
       <b>Bookmarks</b>
     </td>
     <td align="center">
-      <img src="images/private.png" width="200" alt="Private browsing screen" />
+      <img src="images/private.png" height="350" alt="Private browsing screen" />
       <br />
       <b>Private Browsing</b>
     </td>
@@ -89,12 +89,12 @@ An Android application that turns web pages into spoken content using text-to-sp
 <table>
   <tr>
     <td align="center">
-      <img src="images/light.png" width="200" alt="Reading in light theme" />
+      <img src="images/light.png" height="350" alt="Reading in light theme" />
       <br />
       <b>Light Theme</b>
     </td>
     <td align="center">
-      <img src="images/dark.png" width="200" alt="Reading in dark theme" />
+      <img src="images/dark.png" height="350" alt="Reading in dark theme" />
       <br />
       <b>Dark Theme</b>
     </td>

@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.blueberryjoy.reader.settings.ReaderSettings;
-import com.blueberryjoy.reader.utils.Message;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

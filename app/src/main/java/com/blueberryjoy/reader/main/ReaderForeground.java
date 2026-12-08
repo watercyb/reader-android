@@ -50,7 +50,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class ReaderForeground extends Service {
-    private boolean isPause = true;
+    private boolean isPlaying = false;
     private boolean isWaiting = false;
     private int pauseButtonCount = 0;
     private boolean isNextOrPrevCoolingDown = false;
@@ -86,7 +86,7 @@ public class ReaderForeground extends Service {
         super.onCreate();
 
         onUtteranceProgressListener = utteranceId -> {
-            if (!isPause && utteranceId.equals(TextToSpeechManager.UTTERANCE_TEXT))
+            if (isPlaying && canPlay && utteranceId.equals(TextToSpeechManager.UTTERANCE_TEXT))
                 new Handler(Looper.getMainLooper()).post(() -> read(0));
         };
 
@@ -128,7 +128,7 @@ public class ReaderForeground extends Service {
         if (intent == null || intent.getAction() == null) return START_STICKY;
         switch (intent.getAction()) {
             case ACTION_INITIAL:
-                if (!isPause) {
+                if (isPlaying) {
                     stop();
                     int newIdx = intent.getIntExtra("idx", -1);
                     if (newIdx >= 0) WindowList.setIdxWithoutSave(newIdx);
@@ -151,7 +151,7 @@ public class ReaderForeground extends Service {
                 updateMedia(true);
                 break;
             case ACTION_PAUSE:
-                if (isPause) {
+                if (!isPlaying) {
                     play();
                 } else {
                     pause();
@@ -187,7 +187,7 @@ public class ReaderForeground extends Service {
                 foregroundTimeoutTimer.cancel();
                 break;
             case ACTION_UNFOCUSED:
-                if (isPause) {
+                if (!isPlaying) {
                     foregroundTimeoutTimer.cancel();
                     foregroundTimeoutTimer.start();
                 }
@@ -213,7 +213,7 @@ public class ReaderForeground extends Service {
                 updateContext(intent.getBooleanExtra("move", true) ? 1 : 0);
                 break;
             case ACTION_STOP_READING_AND_CLEAR_NOTIFICATION:
-                if (!isPause) pause();
+                if (isPlaying) pause();
                 readerNotification.clearNotification();
                 readerNotification.clearNotificationTitle();
                 updateMedia(false);
@@ -305,7 +305,7 @@ public class ReaderForeground extends Service {
                         }
                     }.start();
                 }
-                if (isWaiting && isPause) {
+                if (isWaiting && !isPlaying) {
                     play();
                     isWaiting = false;
                 }
@@ -326,10 +326,10 @@ public class ReaderForeground extends Service {
                         break;
                     }
                 }
-                if (audioManager.isMusicActive() && !isPause && (audioFocusRequest != AudioManager.AUDIOFOCUS_GAIN || isNavigation)) {
+                if (audioManager.isMusicActive() && isPlaying && (audioFocusRequest != AudioManager.AUDIOFOCUS_GAIN || isNavigation)) {
                     pause();
                     isWaiting = true;
-                } else if ((!audioManager.isMusicActive() || configs.isEmpty()) && isPause && isWaiting) {
+                } else if ((!audioManager.isMusicActive() || configs.isEmpty()) && !isPlaying && isWaiting) {
                     resumeFocusTimer.start();
                 }
             }
@@ -373,7 +373,7 @@ public class ReaderForeground extends Service {
 
     private void play() {
         if (!WindowList.isValidReadingStatus() || !canPlay) return;
-        if (isPause) {
+        if (!isPlaying) {
             if (ReaderSettings.getIsRequireAudioFocusWhenPlay()) {
                 assert focusRequest != null;
                 if (audioFocusRequest != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
@@ -397,7 +397,7 @@ public class ReaderForeground extends Service {
             }
 
             isWaiting = false;
-            isPause = false;
+            isPlaying = true;
 
             read(1);
         }
@@ -406,15 +406,15 @@ public class ReaderForeground extends Service {
     }
 
     private void stop() {
-        isPause = true;
+        isPlaying = false;
         TextToSpeechManager.stop(false);
         WindowList.resetNextIdx();
         updateActionPause();
     }
 
     private void pause() {
-        if (!isPause) {
-            isPause = true;
+        if (isPlaying) {
+            isPlaying = false;
             TextToSpeechManager.stop(false);
             WindowList.resetNextIdx();
             updateActionPause();
@@ -429,7 +429,7 @@ public class ReaderForeground extends Service {
 
     private void next() {
         if (WindowList.getLoadingState() != 0) return;
-        if (!isPause) {
+        if (isPlaying) {
             if (isNextOrPrevCoolingDown) return;
             TextToSpeechManager.stop(false);
             isNextOrPrevCoolingDown = true;
@@ -443,7 +443,7 @@ public class ReaderForeground extends Service {
 
     private void prev() {
         if (WindowList.getLoadingState() != 0) return;
-        if (!isPause) {
+        if (isPlaying) {
             if (isNextOrPrevCoolingDown) return;
             TextToSpeechManager.stop(false);
             isNextOrPrevCoolingDown = true;
