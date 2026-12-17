@@ -261,6 +261,15 @@
     <string name="error_title_chrome">需要更新 Chrome</string>
     <string name="error_text_chrome">Chrome 版本過舊或尚未安裝。請安裝或更新 Chrome，以確保應用程式正常運作。</string>
     <string name="error_text_no_tts">請從 Google Play 安裝<b>語音辨識與合成服務</b>，或安裝其他第三方文字轉語音引擎。</string>
+    <string name="voice_setting_slider_speed">語速: %.2fx</string>
+    <string name="voice_setting_slider_pitch">音調: %.2fx</string>
+    <string name="title_voice_setting">語音設定</string>
+    <string name="voice_setting_text_engine">引擎:</string>
+    <string name="voice_setting_text_voice">語音:</string>
+    <string name="voice_setting_title_search_voice">搜尋語音</string>
+    <string name="voice_setting_unable_change_voice">無法變更文字轉語音引擎或語音。</string>
 
 
+    <string name="voice_setting_recent_voices">最近使用的語音</string>
+    <string name="voice_setting_test_text">測試文字:</string>
 </resources>

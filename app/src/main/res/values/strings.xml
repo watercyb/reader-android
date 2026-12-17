@@ -271,5 +271,14 @@
     <string name="error_title_chrome">Chrome Update Required</string>
     <string name="error_text_chrome">Chrome is outdated or not installed. Please install or update Chrome to ensure the app works properly.</string>
     <string name="error_text_no_tts">Please install <b>Speech Recognition &amp; Synthesis</b> from Google Play, or install another third-party text-to-speech engine.</string>
+    <string name="voice_setting_slider_speed">Speed: %.2fx</string>
+    <string name="voice_setting_slider_pitch">Pitch: %.2fx</string>
+    <string name="title_voice_setting">Voice Setting</string>
+    <string name="voice_setting_text_engine">Engine:</string>
+    <string name="voice_setting_text_voice">Voice:</string>
+    <string name="voice_setting_title_search_voice">Search voices</string>
+    <string name="voice_setting_recent_voices">Recently used voices</string>
+    <string name="voice_setting_test_text">Test text:</string>
+    <string name="voice_setting_unable_change_voice">Unable to change the text-to-speech engine or voice.</string>
     <!-- Strings used for fragments for navigation -->
 </resources>

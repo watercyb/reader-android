@@ -113,7 +113,7 @@ import com.blueberryjoy.reader.utils.LogList;
 import com.blueberryjoy.reader.utils.Message;
 import com.blueberryjoy.reader.R;
 import com.blueberryjoy.reader.settings.ReaderSettings;
-import com.blueberryjoy.reader.settings.VoiceSetting;
+import com.blueberryjoy.reader.voicesetting.VoiceSetting;
 import com.blueberryjoy.reader.main.window.WindowList;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.appbar.AppBarLayout;
@@ -657,11 +657,7 @@ public class MainActivity extends AppCompatActivity {
             }));
         }
 
-        //Test
-        if (BuildConfig.DEBUG) {
-            listViewItemList.add(new ListViewItem("test", (item, isLongClick) -> {
-            }));
-        }
+        //Test if (BuildConfig.DEBUG) {listViewItemList.add(new ListViewItem("test", (item, isLongClick) -> {}));}
 
         LayoutInflater layoutInflater = (LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 
@@ -932,7 +928,10 @@ public class MainActivity extends AppCompatActivity {
         ClickAnimation.INSTANCE.set(next);
 
         pause.setOnClickListener(v -> {
-            if (!isRecycleViewWindowsShown()) WindowList.pause();
+            if (!isRecycleViewWindowsShown()) {
+                ReaderController.canPlay(true);
+                WindowList.pause();
+            }
         });
         ClickAnimation.INSTANCE.set(pause);
 

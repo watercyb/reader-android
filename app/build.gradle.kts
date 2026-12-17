@@ -32,6 +32,12 @@ android {
         versionName = "1.6.4"
     }
 
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
+
     buildTypes {
         debug {
         }
@@ -109,6 +115,9 @@ dependencies {
     androidTestImplementation(libs.ui.test.junit4)
     annotationProcessor(libs.androidx.room.compiler)
     testImplementation(libs.junit)
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.test:core-ktx:1.7.0")
+    testImplementation("androidx.test.ext:junit-ktx:1.3.0")
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
     implementation(libs.media3.exoplayer)

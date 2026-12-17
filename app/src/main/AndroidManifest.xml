@@ -41,7 +41,7 @@
             android:name=".settings.GeneralSetting"
             android:exported="false" />
         <activity
-            android:name=".settings.VoiceSetting"
+            android:name=".voicesetting.VoiceSetting"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false" />
         <activity

@@ -43,7 +43,6 @@ public class DownloadsRecyclerViewAdapter extends RecyclerView.Adapter<Downloads
         return downloadsRecyclerViewItems.size();
     }
 
-
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener, View.OnTouchListener {
         final TextView textView;
         final ImageView imageView;

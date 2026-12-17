@@ -34,14 +34,12 @@ public class TextToSpeechManager {
             @Override
             public void onDone(@NonNull String utteranceId) {
                 onUtteranceProgressListener.onDone(utteranceId);
-                if (utteranceId.equals(UTTERANCE_SYSTEM))
-                    isSystemTTS = false;
+                if (utteranceId.equals(UTTERANCE_SYSTEM)) isSystemTTS = false;
             }
 
             @Override
             public void onError(@NonNull String utteranceId) {
-                if (utteranceId.equals(UTTERANCE_SYSTEM))
-                    isSystemTTS = false;
+                if (utteranceId.equals(UTTERANCE_SYSTEM)) isSystemTTS = false;
             }
 
             @Override
@@ -166,6 +164,9 @@ public class TextToSpeechManager {
     @NonNull
     public static List<String> getEngineList() {
         initializeTTSEngine();
+        if (engineList.isEmpty()) {
+            engineList.add("default_tts_engine");
+        }
         return engineList;
     }
 
@@ -176,8 +177,7 @@ public class TextToSpeechManager {
     public static void setEngine(@NonNull OnTTSInitializedListener onTTSInitializedListener, int idx) {
         String engine = engineList.get(idx);
         if (!engine.equals(ReaderSettings.TTSEngine) && !engine.isEmpty()) {
-            if (tts != null)
-                tts.shutdown();
+            if (tts != null) tts.shutdown();
             tts = new TextToSpeech(App.Companion.getAppContext(), state -> {
                 if (state == TextToSpeech.SUCCESS) {
                     TextToSpeechManager.setVoiceList();
@@ -185,7 +185,7 @@ public class TextToSpeechManager {
                     String name = voiceNames.getOrDefault(engine, "en");
                     setVoice(name);
                     setTTSListener();
-                    onTTSInitializedListener.onTTSInitialized();
+                    onTTSInitializedListener.onTTSInitialized(true);
                 }
             }, engine);
         }
@@ -216,11 +216,64 @@ public class TextToSpeechManager {
         return "";
     }
 
+    public static String getEngine() {
+        if (tts == null || engineList.isEmpty()) return "";
+        return ReaderSettings.getTTSEngine();
+    }
+
     public interface OnTTSInitializedListener {
-        void onTTSInitialized();
+        void onTTSInitialized(boolean success);
     }
 
     public interface OnUtteranceProgressListener {
         void onDone(String utteranceId);
+    }
+
+    public static void updateEngineAndVoice(String engineName, String voiceName, OnTTSInitializedListener onTTSInitializedListener) {
+        boolean hasEngine = false;
+        for (String item : engineList) {
+            if (engineName.equals(item)) {
+                hasEngine = true;
+                break;
+            }
+        }
+        if (!hasEngine) {
+            onTTSInitializedListener.onTTSInitialized(false);
+            return;
+        }
+
+        var ref = new Object() {
+            TextToSpeech tts = null;
+        };
+        ref.tts = new TextToSpeech(App.Companion.getAppContext(), state -> {
+            if (state == TextToSpeech.SUCCESS && ref.tts != null) {
+                Voice voice = null;
+                for (Voice v : ref.tts.getVoices()) {
+                    if (v.getName().equals(voiceName)) {
+                        voice = v;
+                        break;
+                    }
+                }
+                if (voice == null) {
+                    onTTSInitializedListener.onTTSInitialized(false);
+                    return;
+                }
+
+                if (tts != null) tts.shutdown();
+                tts = new TextToSpeech(App.Companion.getAppContext(), st -> {
+                    if (st == TextToSpeech.SUCCESS) {
+                        TextToSpeechManager.setVoiceList();
+                        ReaderSettings.saveEngine(engineName);
+                        setVoice(voiceName);
+                        setTTSListener();
+                        onTTSInitializedListener.onTTSInitialized(true);
+                    } else {
+                        onTTSInitializedListener.onTTSInitialized(false);
+                    }
+                }, engineName);
+            } else {
+                onTTSInitializedListener.onTTSInitialized(false);
+            }
+        }, engineName);
     }
 }

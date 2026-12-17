@@ -99,17 +99,6 @@ public class ReaderSettings {
         App.Companion.getAppContext().getSharedPreferences("data", 0).edit().putString("voiceName", voiceName).apply();
     }
 
-
-    //TODO
-    /*
-    @NonNull
-    public static String getVoice() {
-        if (voiceName == null)
-            voiceName = App.Companion.getAppContext().getSharedPreferences("data", MODE_PRIVATE).getString("voiceName", "en-US-language");
-        return voiceName;
-    }
-    */
-
     public static float getSpeed() {
         return ReaderSettings.voiceSpeed;
     }
@@ -126,6 +115,7 @@ public class ReaderSettings {
 
     public static void savePitch(float voicePitch) {
         ReaderSettings.voicePitch = voicePitch;
+        App.Companion.getAppContext().getSharedPreferences("data", 0).edit().putFloat("voicePitch", voicePitch).apply();
         App.Companion.getAppContext().getSharedPreferences("data", 0).edit().putFloat("voicePitch", voicePitch).apply();
     }
 
@@ -294,5 +284,13 @@ public class ReaderSettings {
             ReaderSettings.reduceRepeatText = reduceRepeatText;
             App.Companion.getAppContext().getSharedPreferences("data", 0).edit().putInt("reduceRepeatText", reduceRepeatText).apply();
         }
+    }
+
+    public static String getVoiceHistory() {
+        return App.Companion.getAppContext().getSharedPreferences("data", MODE_PRIVATE).getString("voiceHistory", "System");
+    }
+
+    public static void saveVoiceHistory(String voiceHistory) {
+        App.Companion.getAppContext().getSharedPreferences("data", 0).edit().putString("voiceHistory", voiceHistory).apply();
     }
 }
