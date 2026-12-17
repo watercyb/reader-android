@@ -19,6 +19,7 @@ import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
@@ -28,6 +29,7 @@ import android.widget.PopupWindow;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 
 import com.blueberryjoy.reader.App;
 import com.blueberryjoy.reader.BuildConfig;
@@ -569,6 +571,18 @@ public class Window {
                 initializeWebView();
                 webView.loadUrl(mainActivityProvider.getWebUrl());
                 return true;
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (!request.isForMainFrame()) return;
+
+                int color = ContextCompat.getColor(view.getContext(), R.color.primary_text);
+                String textColor = String.format("#%06X", 0xFFFFFF & color);
+
+                String html = "<html>" + "<head><meta name='viewport' content='width=device-width, initial-scale=1'></head>" + "<body style='background:transparent; color:" + textColor + "; font-family:sans-serif; padding:24px'>" + "<h3>Web page not available</h3>" + "<p>Please check your connection and try again.</p>" + "</body></html>";
+
+                view.loadDataWithBaseURL(request.getUrl().toString(), html, "text/html", "UTF-8", request.getUrl().toString());
             }
         });
 
