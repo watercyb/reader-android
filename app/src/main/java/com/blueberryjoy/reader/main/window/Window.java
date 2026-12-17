@@ -574,7 +574,7 @@ public class Window {
             }
 
             @Override
-            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+            public void onReceivedError(@NonNull WebView view, @NonNull WebResourceRequest request, WebResourceError error) {
                 if (!request.isForMainFrame()) return;
 
                 int color = ContextCompat.getColor(view.getContext(), R.color.primary_text);

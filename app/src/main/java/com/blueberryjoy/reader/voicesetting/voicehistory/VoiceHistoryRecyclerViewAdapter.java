@@ -9,7 +9,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blueberryjoy.reader.R;
-import com.blueberryjoy.reader.utils.Message;
 
 import java.util.List;
 
@@ -57,7 +56,7 @@ public class VoiceHistoryRecyclerViewAdapter extends RecyclerView.Adapter<VoiceH
             engineName = itemView.findViewById(R.id.engineName);
         }
 
-        void bind(VoiceHistoryItem item) {
+        void bind(@NonNull VoiceHistoryItem item) {
             voiceName.setText(item.getVoiceName());
             engineName.setText(item.getEngineName());
         }

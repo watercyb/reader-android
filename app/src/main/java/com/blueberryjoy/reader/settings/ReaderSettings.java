@@ -286,6 +286,7 @@ public class ReaderSettings {
         }
     }
 
+    @NonNull
     public static String getVoiceHistory() {
         return App.Companion.getAppContext().getSharedPreferences("data", MODE_PRIVATE).getString("voiceHistory", "System");
     }

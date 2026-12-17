@@ -9,8 +9,6 @@
     <string name="url_clear">清空</string>
     <string name="find_close">关闭</string>
     <string name="title_bookmark">书签</string>
-    <string name="voice_setting_pitch">音调</string>
-    <string name="voice_setting_speed">语速</string>
     <string name="voice_setting_text_hint">请输入用于测试语音的文字</string>
     <string name="title_general_setting">一般设置</string>
     <string name="general_setting_text_display_reading_box">显示正在朗读的文字</string>
@@ -59,13 +57,6 @@
     <string name="notification_button_play">播放</string>
     <string name="notification_button_prev">上一句</string>
     <string name="notification_button_next">下一句</string>
-    <string name="voice_setting_title_change_speed">改变语速</string>
-    <string name="voice_setting_text_change_speed">默认值 1.0，最小值 0.5，最大值 2.0。</string>
-    <string name="message_text_change_speed">"语速: "</string>
-    <string name="button_save">保存</string>
-    <string name="voice_setting_title_change_pitch">改变音调</string>
-    <string name="voice_setting_text_change_pitch">默认值 1.0。</string>
-    <string name="message_text_change_pitch">"音调: "</string>
     <string name="general_setting_title_BT_permission">此应用需要蓝牙权限</string>
     <string name="general_setting_text_BT_permission">此应用需要\"附近的设备\"权限来跟踪蓝牙连接。 请在应用的权限设置中启用。</string>
     <string name="general_setting_text_stop_after_BT">蓝牙设备断开时暂停朗读</string>

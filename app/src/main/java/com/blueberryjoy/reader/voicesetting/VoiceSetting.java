@@ -267,6 +267,7 @@ public class VoiceSetting extends AppCompatActivity {
             String textSample = sample.getText().length() > 0 ? sample.getText().toString() : getString(R.string.voice_setting_text_hint);
             TextToSpeechManager.speakSystem(textSample);
             String engine = TextToSpeechManager.getEngine();
+            assert engine != null;
             if (!engine.isEmpty()) {
                 voiceHistoryManager.add(engine, voice);
                 adapter.notifyDataSetChanged();

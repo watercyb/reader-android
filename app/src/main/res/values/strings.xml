@@ -18,8 +18,6 @@
     <string name="des_import_bookmark" translatable="false">importBookmark</string>
     <string name="des_scroll_to_bottom" translatable="false">scrollToBottom</string>
     <string name="des_reload_text" translatable="false">reload_text</string>
-    <string name="voice_setting_pitch">Pitch</string>
-    <string name="voice_setting_speed">Speed</string>
     <string name="voice_setting_text_hint">Please enter a text sample to test the voice.</string>
     <string name="title_general_setting">General Setting</string>
     <string name="general_setting_text_display_reading_box">Display reading box</string>
@@ -68,13 +66,6 @@
     <string name="notification_button_play">PLAY</string>
     <string name="notification_button_prev">PREV</string>
     <string name="notification_button_next">NEXT</string>
-    <string name="voice_setting_title_change_speed">Change Speed</string>
-    <string name="voice_setting_text_change_speed">Default (1.0), Range (0.5 to 2.0).</string>
-    <string name="message_text_change_speed">Speed:</string>
-    <string name="button_save">Save</string>
-    <string name="voice_setting_title_change_pitch">Change Pitch</string>
-    <string name="voice_setting_text_change_pitch">Default (1.0).</string>
-    <string name="message_text_change_pitch">Pitch:</string>
     <string name="general_setting_title_BT_permission">Bluetooth Permission is Required</string>
     <string name="general_setting_text_BT_permission">This app requires the \"Nearby devices\" permission to track Bluetooth connections. Please enable it in the app\'s permission settings.</string>
     <string name="general_setting_text_stop_after_BT">Pause reading when Bluetooth device is disconnected</string>

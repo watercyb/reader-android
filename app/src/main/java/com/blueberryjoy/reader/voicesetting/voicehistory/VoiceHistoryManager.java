@@ -1,5 +1,7 @@
 package com.blueberryjoy.reader.voicesetting.voicehistory;
 
+import androidx.annotation.NonNull;
+
 import com.blueberryjoy.reader.settings.ReaderSettings;
 
 import org.json.JSONArray;
@@ -38,6 +40,7 @@ public class VoiceHistoryManager {
         return true;
     }
 
+    @NonNull
     public Deque<VoiceHistoryItem> getHistory() {
         return new ArrayDeque<>(history);
     }
@@ -72,6 +75,7 @@ public class VoiceHistoryManager {
         }
     }
 
+    @NonNull
     public List<VoiceHistoryItem> getVoiceHistory() {
         return history;
     }

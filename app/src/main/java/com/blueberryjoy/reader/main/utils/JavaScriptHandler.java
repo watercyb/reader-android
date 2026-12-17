@@ -85,8 +85,4 @@ public class JavaScriptHandler {
     public static void updateHighlightAndScroll(@NonNull MyWebView webView, int direction, JSONArray idxList, float y, @NonNull JsResultCallback callback) {
         webView.evaluateJavascript("javascript: if (window.pageReader) window.pageReader.updateHighlightAndScroll(" + direction + "," + idxList + "," + y + ");", callback::onResult);
     }
-
-    public static void getMetaContent(@NonNull MyWebView webView, String name, @NonNull JsResultCallback callback) {
-        webView.evaluateJavascript("(function() { if (window.pageReader) { return window.pageReader.getMetaContent('" + name + "'); } })();", callback::onResult);
-    }
 }

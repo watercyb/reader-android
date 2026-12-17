@@ -104,7 +104,7 @@ public class TextToSpeechManager {
         return tts.getVoice().getName();
     }
 
-    private static void setVoice(String prefix) {
+    private static void setVoice(@NonNull String prefix) {
         if (tts == null || voiceList.isEmpty()) return;
         for (Voice voice : voiceList) {
             if (voice.getName().startsWith(prefix)) {
@@ -183,6 +183,7 @@ public class TextToSpeechManager {
                     TextToSpeechManager.setVoiceList();
                     ReaderSettings.saveEngine(engine);
                     String name = voiceNames.getOrDefault(engine, "en");
+                    assert name != null;
                     setVoice(name);
                     setTTSListener();
                     onTTSInitializedListener.onTTSInitialized(true);
@@ -216,6 +217,7 @@ public class TextToSpeechManager {
         return "";
     }
 
+    @Nullable
     public static String getEngine() {
         if (tts == null || engineList.isEmpty()) return "";
         return ReaderSettings.getTTSEngine();
@@ -229,7 +231,7 @@ public class TextToSpeechManager {
         void onDone(String utteranceId);
     }
 
-    public static void updateEngineAndVoice(String engineName, String voiceName, OnTTSInitializedListener onTTSInitializedListener) {
+    public static void updateEngineAndVoice(@NonNull String engineName, @NonNull String voiceName, @NonNull OnTTSInitializedListener onTTSInitializedListener) {
         boolean hasEngine = false;
         for (String item : engineList) {
             if (engineName.equals(item)) {
@@ -243,6 +245,7 @@ public class TextToSpeechManager {
         }
 
         var ref = new Object() {
+            @Nullable
             TextToSpeech tts = null;
         };
         ref.tts = new TextToSpeech(App.Companion.getAppContext(), state -> {
