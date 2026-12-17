@@ -5,6 +5,7 @@ import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
@@ -21,10 +22,12 @@ public class GlobalTipDialog {
 
     @Nullable
     private static Dialog currentDialog;
+    private static boolean shownTextNotMatching = false;
 
     public static void show(@NonNull Context context, @Nullable View view, String content, int id, int x, int y, int gravity, boolean isFirst) {
-        if (ReaderSettings.getTips(id)) return;
+        if (ReaderSettings.getTips(id) || (id == 13 && shownTextNotMatching)) return;
         if (currentDialog != null && currentDialog.isShowing()) dismiss();
+        if (id == 13) shownTextNotMatching = true;
 
         currentDialog = new Dialog(context);
         currentDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -44,6 +47,9 @@ public class GlobalTipDialog {
 
         currentDialog.setContentView(tip);
         currentDialog.setCancelable(true);
+        currentDialog.setOnCancelListener(dialog -> {
+            if (id == 13) shownTextNotMatching = false;
+        });
 
         Window window = currentDialog.getWindow();
         if (window != null) {
@@ -57,8 +63,7 @@ public class GlobalTipDialog {
 
         currentDialog.show();
 
-        if (view != null)
-            shake(view, isFirst);
+        if (view != null) shake(view, isFirst);
     }
 
     public static void show(@NonNull Context context, View[] views, String[] content, @NonNull int[] ids, int[] xs, int[] ys, int[] gravities, int idx, boolean isFirst) {
@@ -108,8 +113,7 @@ public class GlobalTipDialog {
         }
 
         currentDialog.show();
-        if (views[idx] != null)
-            shake(views[idx], isFirst);
+        if (views[idx] != null) shake(views[idx], isFirst);
     }
 
     private static void shake(View view, boolean isFirst) {
