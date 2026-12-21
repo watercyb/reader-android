@@ -1194,7 +1194,8 @@ public class MainActivity extends AppCompatActivity {
 
         dispatchTouchArea = new DispatchTouchArea();
 
-        ReaderSettings.initial();
+        //TODO
+        //ReaderSettings.initial();
         Favicon.initial();
         FileStorage.setDir(getBaseContext().getFilesDir().getAbsolutePath());
         Ad_Blocker.initialize();

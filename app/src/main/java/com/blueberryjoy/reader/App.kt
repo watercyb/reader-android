@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.LocaleList
 import androidx.appcompat.app.AppCompatDelegate
+import com.blueberryjoy.reader.settings.ReaderSettings
 
 class App : Application() {
     companion object {
@@ -24,6 +25,9 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+
+        //TODO
+        ReaderSettings.initial()
     }
 
     override fun attachBaseContext(base: Context) {
