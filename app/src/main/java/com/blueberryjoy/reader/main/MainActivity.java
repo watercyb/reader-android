@@ -1450,7 +1450,7 @@ public class MainActivity extends AppCompatActivity {
                         windowToRemove.remove();
                         windowToRemove = null;
                     }
-                    if (WindowList.removeWindow(removedWindow)) {
+                    if (WindowList.removeWindow(removedWindow, null)) {
                         windowToRemove = removedWindow;
                         recyclerViewAdapter.remove(viewHolder.getLayoutPosition());
                         if (viewHolder.getLayoutPosition() == 0 && recyclerViewAdapter.getItemCount() > 0)

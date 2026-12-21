@@ -93,6 +93,8 @@ public class Window {
     private final Handler playNextPageDelayRunHandler = new Handler(Looper.getMainLooper());
     private boolean isPlayedLastIdx = false;
 
+    private Window parent = null;
+
 
     @NonNull
     private static final Set<Character> HS = Set.of('.', '。', '?', '？', '!', '！');
@@ -607,6 +609,31 @@ public class Window {
                     new Handler(Looper.getMainLooper()).postDelayed(() -> BrowsingHistory.INSTANCE.debouncedInsert(getUrl(), title), 1000);
                 WindowList.onTitleChanged(webView, title);
             }
+
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
+                Window child = WindowList.createAndInsertPopup(resultMsg, WindowList.getWindowPosition(Window.this) + 1, isPrivate);
+                child.setParent(Window.this);
+
+                //setupWebView(child);
+                //child.setWebViewClient(new WebViewClient());
+                //webView.addView(child, new FrameLayout.LayoutParams(-1, -1));
+
+                //Message.log(resultMsg.toString());
+
+                //((WebView.WebViewTransport) resultMsg.obj).setWebView(child.getWebView());
+                //resultMsg.sendToTarget();
+
+                return true;
+            }
+
+            @Override
+            public void onCloseWindow(WebView webview) {
+                if (webview == Window.this.webView) {
+                    WindowList.removeWindow(Window.this, parent);
+                    remove();
+                }
+            }
         });
 
         webView.onDoubleTapListener = (idx, x, y) -> {
@@ -1055,6 +1082,10 @@ public class Window {
         int[] location = new int[2];
         webView.getLocationOnScreen(location);
         popupWindow.showAtLocation(webView, Gravity.TOP | Gravity.START, position[0] + location[0], position[1] + location[1]);
+    }
+
+    public void setParent(Window window) {
+        parent = window;
     }
 
     //Debug playNextPage
