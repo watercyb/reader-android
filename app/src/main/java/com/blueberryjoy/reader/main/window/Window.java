@@ -644,6 +644,10 @@ public class Window {
                     behavior.setSwipeDirection(SwipeDismissBehavior.SWIPE_DIRECTION_ANY);
                     snackbar.setBehavior(behavior);
 
+                    snackbar.setBackgroundTint(ContextCompat.getColor(App.Companion.getAppContext(), R.color.menu_background));
+                    snackbar.setTextColor(ContextCompat.getColor(App.Companion.getAppContext(), R.color.primary_text));
+                    snackbar.setActionTextColor(ContextCompat.getColor(App.Companion.getAppContext(), R.color.purple));
+
                     snackbar.show();
                 } else {
                     Window child = WindowList.createAndInsertPopup(resultMsg, WindowList.getWindowPosition(Window.this) + 1, isPrivate);
