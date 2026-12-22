@@ -33,7 +33,6 @@
     <string name="button_cancel">取消</string>
     <string name="bookmark_title_import">导入书签</string>
     <string name="error_title_no_tts">没有找到TTS引擎</string>
-
     <string name="button_close">关闭</string>
     <string name="error_title_ssl">SSL证书错误</string>
     <string name="error_text_ssl">已检测到该网站的SSL证书存在问题。 这可能表示该网站不安全，您输入的任何信息都可能面临风险。</string>
@@ -257,8 +256,8 @@
     <string name="voice_setting_text_voice">语音:</string>
     <string name="voice_setting_title_search_voice">搜索语音</string>
     <string name="voice_setting_unable_change_voice">无法更改文字转语音引擎或语音。</string>
-
-
     <string name="voice_setting_recent_voices">最近使用的语音</string>
     <string name="voice_setting_test_text">测试文本:</string>
+    <string name="window_popup_blocked_text">弹出窗口已拦截</string>
+    <string name="window_popup_blocked_button">允许</string>
 </resources>

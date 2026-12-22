@@ -271,5 +271,7 @@
     <string name="voice_setting_recent_voices">Recently used voices</string>
     <string name="voice_setting_test_text">Test text:</string>
     <string name="voice_setting_unable_change_voice">Unable to change the text-to-speech engine or voice.</string>
+    <string name="window_popup_blocked_text">Pop-up blocked</string>
+    <string name="window_popup_blocked_button">Allow</string>
     <!-- Strings used for fragments for navigation -->
 </resources>

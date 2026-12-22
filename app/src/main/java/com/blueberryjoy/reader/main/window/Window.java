@@ -29,6 +29,7 @@ import android.widget.PopupWindow;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.ContextCompat;
 
 import com.blueberryjoy.reader.App;
@@ -49,6 +50,9 @@ import com.blueberryjoy.reader.utils.Favicon;
 import com.blueberryjoy.reader.utils.FileStorage;
 import com.blueberryjoy.reader.utils.Message;
 import com.blueberryjoy.reader.utils.TextToSpeechManager;
+import com.google.android.material.behavior.SwipeDismissBehavior;
+import com.google.android.material.snackbar.BaseTransientBottomBar;
+import com.google.android.material.snackbar.Snackbar;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -613,8 +617,38 @@ public class Window {
 
             @Override
             public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, @NonNull android.os.Message resultMsg) {
-                Window child = WindowList.createAndInsertPopup(resultMsg, WindowList.getWindowPosition(Window.this) + 1, isPrivate);
-                child.setParent(Window.this);
+                if (!isCurrentWindow) return true;
+                if (!isUserGesture) {
+                    Snackbar snackbar = Snackbar.make(webView, App.Companion.getAppContext().getString(R.string.window_popup_blocked_text), Snackbar.LENGTH_LONG).setAction(App.Companion.getAppContext().getString(R.string.window_popup_blocked_button), v -> {
+                        Window child = WindowList.createAndInsertPopup(resultMsg, WindowList.getWindowPosition(Window.this) + 1, isPrivate);
+                        child.setParent(Window.this);
+                    });
+
+                    View snackbarView = snackbar.getView();
+                    ViewGroup.LayoutParams lp = snackbarView.getLayoutParams();
+
+                    @SuppressLint({"InternalInsetResource", "DiscouragedApi"})
+                    int resId = App.Companion.getAppContext().getResources().getIdentifier("status_bar_height", "dimen", "android");
+                    int statusBarHeight = resId > 0 ? App.Companion.getAppContext().getResources().getDimensionPixelSize(resId) : 0;
+
+                    if (lp instanceof FrameLayout.LayoutParams) {
+                        ((FrameLayout.LayoutParams) lp).gravity = Gravity.TOP;
+                        ((FrameLayout.LayoutParams) lp).topMargin = statusBarHeight;
+                    } else if (lp instanceof CoordinatorLayout.LayoutParams) {
+                        ((CoordinatorLayout.LayoutParams) lp).gravity = Gravity.TOP;
+                        ((CoordinatorLayout.LayoutParams) lp).topMargin = statusBarHeight;
+                    }
+                    snackbarView.setLayoutParams(lp);
+
+                    BaseTransientBottomBar.Behavior behavior = new BaseTransientBottomBar.Behavior();
+                    behavior.setSwipeDirection(SwipeDismissBehavior.SWIPE_DIRECTION_ANY);
+                    snackbar.setBehavior(behavior);
+
+                    snackbar.show();
+                } else {
+                    Window child = WindowList.createAndInsertPopup(resultMsg, WindowList.getWindowPosition(Window.this) + 1, isPrivate);
+                    child.setParent(Window.this);
+                }
                 return true;
             }
 
@@ -1075,7 +1109,7 @@ public class Window {
         popupWindow.showAtLocation(webView, Gravity.TOP | Gravity.START, position[0] + location[0], position[1] + location[1]);
     }
 
-    public void setParent(Window window) {
+    public void setParent(@Nullable Window window) {
         parent = window;
     }
 
