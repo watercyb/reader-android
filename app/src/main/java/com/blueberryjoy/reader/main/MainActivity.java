@@ -298,7 +298,7 @@ public class MainActivity extends AppCompatActivity {
             if (!url.isEmpty()) {
                 if (isReadingMode) readingModeSwitch();
                 sendStopReadingAndClearNotification();
-                WindowList.createAndInsert(url, 0, true, false);
+                WindowList.createAndInsert(url, 0, -1, true, false);
             } else {
                 Message.toastErr(getString(R.string.invalid_content));
             }
@@ -998,7 +998,7 @@ public class MainActivity extends AppCompatActivity {
                         if (url != null) {
                             if (intent.getBooleanExtra("new page", false)) {
                                 boolean isPrivate = WindowList.getCurrentWindow() != null && WindowList.getCurrentWindow().isPrivate();
-                                WindowList.createAndInsert(url, intent.getIntExtra("idx", 0), true, isPrivate);
+                                WindowList.createAndInsert(url, intent.getIntExtra("idx", 0), -1, true, isPrivate);
                             } else {
                                 if (isReadingMode) readingModeSwitch();
                                 WindowList.addPageToCache(url, intent.getIntExtra("idx", 0), "");
@@ -1194,8 +1194,6 @@ public class MainActivity extends AppCompatActivity {
 
         dispatchTouchArea = new DispatchTouchArea();
 
-        //TODO
-        //ReaderSettings.initial();
         Favicon.initial();
         FileStorage.setDir(getBaseContext().getFilesDir().getAbsolutePath());
         Ad_Blocker.initialize();
@@ -1340,8 +1338,8 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onLongClick(@NonNull String url, boolean isPrivate) {
-                WindowList.createAndInsert(url, 0, false, isPrivate);
+            public void onLongClick(@NonNull String url, int position, boolean isPrivate) {
+                WindowList.createAndInsert(url, 0, position, false, isPrivate);
                 Message.toastMSG(getString(R.string.message_text_link_opened));
             }
 
@@ -1467,7 +1465,7 @@ public class MainActivity extends AppCompatActivity {
             if (now - lastNewWindowTime < 500) return;
             lastNewWindowTime = now;
             assert recyclerViewAdapter != null;
-            recyclerViewAdapter.add(WindowList.createAndInsert("about:newtab", 0, false, false));
+            recyclerViewAdapter.add(WindowList.createAndInsert("about:newtab", 0, -1, false, false));
             WindowsRecyclerViewNode windowsRecyclerViewNode = windowsRecyclerViewItems.getLast();
             if (windowsRecyclerViewNode != null) {
                 WindowList.switchWindow(windowsRecyclerViewNode.getWindow());
@@ -1478,7 +1476,7 @@ public class MainActivity extends AppCompatActivity {
         ImageView imageButtonAddPrivate = windowsView.findViewById(R.id.imageButtonAddPrivate);
         imageButtonAddPrivate.setOnClickListener((v) -> {
             assert recyclerViewAdapter != null;
-            recyclerViewAdapter.add(WindowList.createAndInsert("about:newtab", 0, false, true));
+            recyclerViewAdapter.add(WindowList.createAndInsert("about:newtab", 0, -1, false, true));
             WindowsRecyclerViewNode windowsRecyclerViewNode = windowsRecyclerViewItems.getLast();
             if (windowsRecyclerViewNode != null) {
                 WindowList.switchWindow(windowsRecyclerViewNode.getWindow());
@@ -1564,7 +1562,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void recycleViewWindowsHide() {
         if (WindowList.getCurrentWindow() == null && !WindowList.setFirstWindowAsCurrentWindow())
-            WindowList.createAndInsert("about:newtab", 0, false, false);
+            WindowList.createAndInsert("about:newtab", 0, -1, false, false);
         ((ConstraintLayout) findViewById(R.id.main)).removeView(this.windowsView);
         this.windowsView = null;
         ReaderController.canPlay(true);
@@ -1594,7 +1592,7 @@ public class MainActivity extends AppCompatActivity {
             webUrlHide();
             return Unit.INSTANCE;
         }, item -> {
-            WindowList.createAndInsert(item.getUrl(), -1, true, false);
+            WindowList.createAndInsert(item.getUrl(), -1, -1, true, false);
             return true;
         });
         recyclerViewHistory.setAdapter(historySuggestionAdapter);

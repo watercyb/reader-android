@@ -93,6 +93,7 @@ public class Window {
     private final Handler playNextPageDelayRunHandler = new Handler(Looper.getMainLooper());
     private boolean isPlayedLastIdx = false;
 
+    @Nullable
     private Window parent = null;
 
 
@@ -611,19 +612,9 @@ public class Window {
             }
 
             @Override
-            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, @NonNull android.os.Message resultMsg) {
                 Window child = WindowList.createAndInsertPopup(resultMsg, WindowList.getWindowPosition(Window.this) + 1, isPrivate);
                 child.setParent(Window.this);
-
-                //setupWebView(child);
-                //child.setWebViewClient(new WebViewClient());
-                //webView.addView(child, new FrameLayout.LayoutParams(-1, -1));
-
-                //Message.log(resultMsg.toString());
-
-                //((WebView.WebViewTransport) resultMsg.obj).setWebView(child.getWebView());
-                //resultMsg.sendToTarget();
-
                 return true;
             }
 
@@ -1056,7 +1047,7 @@ public class Window {
         }
         if (link != null && !link.isEmpty()) {
             menuView.findViewById(R.id.textOpenNewWindow).setOnClickListener(view -> {
-                WindowList.onLongClick(link, isPrivate);
+                WindowList.onLongClick(link, WindowList.getWindowPosition(this) + 1, isPrivate);
                 popupWindow.dismiss();
             });
             menuView.findViewById(R.id.textOpenChrome).setOnClickListener(view -> {

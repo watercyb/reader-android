@@ -26,7 +26,6 @@ class App : Application() {
         super.onCreate()
         instance = this
 
-        //TODO
         ReaderSettings.initial()
     }
 

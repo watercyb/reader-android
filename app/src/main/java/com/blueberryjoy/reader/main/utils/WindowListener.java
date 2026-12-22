@@ -25,7 +25,7 @@ public interface WindowListener {
 
     void onReceivedSslError(String url);
 
-    void onLongClick(String url, boolean isPrivate);
+    void onLongClick(String url, int position, boolean isPrivate);
 
     void onWindowNumberChanged(int number);
 

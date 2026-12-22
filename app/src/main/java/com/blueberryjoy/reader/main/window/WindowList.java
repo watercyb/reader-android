@@ -17,7 +17,6 @@ import com.blueberryjoy.reader.main.webview.MyWebView;
 import com.blueberryjoy.reader.sqlite.page.Page;
 import com.blueberryjoy.reader.main.recyclerview.WindowsRecyclerViewItems;
 import com.blueberryjoy.reader.main.recyclerview.WindowsRecyclerViewNode;
-import com.blueberryjoy.reader.utils.Message;
 
 import org.json.JSONArray;
 
@@ -68,7 +67,7 @@ public class WindowList {
             setCurrentWindow(idx);
             WindowList.onWindowNumberChanged(list.size());
 
-            if (url != null) createAndInsert(url, 0, true, false);
+            if (url != null) createAndInsert(url, 0, -1, true, false);
 
             return Unit.INSTANCE;
         });
@@ -88,23 +87,21 @@ public class WindowList {
     public static void switchWindow(Window window) {
         int idx = getWindowPosition(window);
         if (idx == -1) idx = 0;
-        /*
-        for (int i = 0; i < list.size(); i++) {
-            if (list.get(i) == window) {
-                idx = i;
-                break;
-            }
-        }
-        */
         setCurrentWindow(idx);
     }
 
     @NonNull
-    public static WindowsRecyclerViewNode createAndInsert(@NonNull String url, int idx, boolean isSwitch, boolean isPrivate) {
+    public static WindowsRecyclerViewNode createAndInsert(@NonNull String url, int idx, int insertIdx, boolean isSwitch, boolean isPrivate) {
         MyWebView webView = createWebView(isPrivate);
         int position = list.isEmpty() ? 0 : list.get(list.size() - 1).getPosition() + 1000;
         Window window = new Window(webView, url, idx, isPrivate, position);
-        list.add(window);
+
+        if (insertIdx < 0 || insertIdx > list.size())
+            insertIdx = list.size();
+
+        list.add(insertIdx, window);
+        resetListIdx();
+
         if (isSwitch) {
             if (list.size() > 1) setCurrentWindow(list.size() - 1);
         } else {
@@ -115,7 +112,7 @@ public class WindowList {
     }
 
     @NonNull
-    public static Window createAndInsertPopup(android.os.Message resultMsg, int insertIdx, boolean isPrivate) {
+    public static Window createAndInsertPopup(@NonNull android.os.Message resultMsg, int insertIdx, boolean isPrivate) {
         MyWebView webView = createWebView(isPrivate);
 
         ((WebView.WebViewTransport) resultMsg.obj).setWebView(webView);
@@ -126,10 +123,7 @@ public class WindowList {
         if (insertIdx < 0 || insertIdx > list.size())
             insertIdx = list.size();
         list.add(insertIdx, window);
-        for (int i = 0; i < list.size(); i++) {
-            Window w = list.get(i);
-            if (w.getPosition() != i) w.savePosition(i);
-        }
+        resetListIdx();
         if (list.size() > 1) setCurrentWindow(insertIdx);
         WindowList.onWindowNumberChanged(list.size());
         return window;
@@ -147,14 +141,6 @@ public class WindowList {
 
     public static boolean removeWindow(@NonNull Window window, Window next) {
         int idx = getWindowPosition(window);
-        /*
-        for (int i = 0; i < list.size(); i++) {
-            if (list.get(i) == window) {
-                idx = i;
-                break;
-            }
-        }
-        */
         if (idx == -1) return false;
         if (list.get(idx) == currentWindow) {
             window.setIsCurrentWindow(false, -1);
@@ -162,14 +148,6 @@ public class WindowList {
             list.remove(idx);
             int nextIdx = getWindowPosition(next);
             int nextCurrentIdx = nextIdx == -1 ? Math.max(idx - 1, 0) : nextIdx;
-            /*
-            for (int i = 0; i < list.size(); i++) {
-                if (list.get(i) == next) {
-                    nextCurrentIdx = i;
-                    break;
-                }
-            }
-            */
             if (nextCurrentIdx >= list.size()) {
                 currentWindow = null;
             } else {
@@ -300,7 +278,7 @@ public class WindowList {
     @NonNull
     public static MyWebView getWebView() {
         if (currentWindow != null) return currentWindow.getWebView();
-        createAndInsert("", 0, false, false);
+        createAndInsert("", 0, -1, false, false);
         return currentWindow.getWebView();
     }
 
@@ -508,8 +486,8 @@ public class WindowList {
         if (WindowListener != null) WindowListener.onReceivedSslError(url);
     }
 
-    public static void onLongClick(String url, boolean isPrivate) {
-        if (WindowListener != null) WindowListener.onLongClick(url, isPrivate);
+    public static void onLongClick(String url, int position, boolean isPrivate) {
+        if (WindowListener != null) WindowListener.onLongClick(url, position, isPrivate);
     }
 
     public static void onWindowNumberChanged(int number) {
@@ -565,10 +543,7 @@ public class WindowList {
 
             @Override
             public void onFinish() {
-                for (int i = 0; i < list.size(); i++) {
-                    Window window = list.get(i);
-                    if (window.getPosition() != i) window.savePosition(i);
-                }
+                resetListIdx();
             }
         }.start();
     }
@@ -595,5 +570,12 @@ public class WindowList {
             if (list.get(i) == window) return i;
         }
         return -1;
+    }
+
+    private static void resetListIdx() {
+        for (int i = 0; i < list.size(); i++) {
+            Window window = list.get(i);
+            if (window.getPosition() != i) window.savePosition(i);
+        }
     }
 }
