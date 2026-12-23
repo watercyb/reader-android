@@ -10,17 +10,19 @@ import java.util.regex.Pattern;
 
 public class ContentText {
 
-    @Nullable
+    @NonNull
     public static String compressRepeatsRegex(@Nullable String s) {
         int threshold = ReaderSettings.getReduceRepeatText();
         if (s == null || s.length() < threshold)
-            return s;
+            return stripIfOnlyPunctuation(s);
 
         // 1. Compress repeated adjacent sequences.
         s = replaceAdjacentSequences(s, threshold, Pattern.compile(String.format("(.{1,}?)(?:\\1){%s,}", threshold - 1), Pattern.DOTALL));
 
         // 2. Compress repeated sequences separated by delimiters.
         s = replaceSeparatedSequences(s, threshold, Pattern.compile(String.format("(.{2,}?)(?:[,，、\\s]+\\1){%s,}", threshold - 1), Pattern.DOTALL));
+
+        s = stripIfOnlyPunctuation(s);
 
         return s;
     }
@@ -101,5 +103,22 @@ public class ContentText {
 
         result.append(s, lastEnd, s.length());
         return result.toString();
+    }
+
+    @NonNull
+    private static String stripIfOnlyPunctuation(String str) {
+        if (str == null || str.isEmpty())
+            return "";
+        boolean allPunctuation = str.codePoints().allMatch(codePoint -> {
+            int type = Character.getType(codePoint);
+            return type == Character.CONNECTOR_PUNCTUATION
+                    || type == Character.DASH_PUNCTUATION
+                    || type == Character.START_PUNCTUATION
+                    || type == Character.END_PUNCTUATION
+                    || type == Character.OTHER_PUNCTUATION
+                    || type == Character.INITIAL_QUOTE_PUNCTUATION
+                    || type == Character.FINAL_QUOTE_PUNCTUATION;
+        });
+        return allPunctuation ? "" : str;
     }
 }
