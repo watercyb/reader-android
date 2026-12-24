@@ -135,7 +135,6 @@ public class TextToSpeechManager {
     public static boolean speak(String str) {
         if (tts == null) return false;
         str = ContentTextNew.compressRepeatsRegex(str);
-        Message.log(str);
         if (tts.isSpeaking()) {
             tts.speak(str, TextToSpeech.QUEUE_ADD, null, UTTERANCE_TEXT);
         } else {

@@ -152,6 +152,8 @@ public class VoiceSetting extends AppCompatActivity {
         textViewVoice.setOnClickListener(v -> dialogShow());
 
         voiceHistoryManager = new VoiceHistoryManager();
+
+        voiceHistoryManager.add(ReaderSettings.getTTSEngine(),ReaderSettings.getVoiceName());
     }
 
     private void initializeSimple() {

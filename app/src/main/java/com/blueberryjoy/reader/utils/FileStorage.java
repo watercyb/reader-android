@@ -517,7 +517,7 @@ public class FileStorage {
     public static String createHtmlPage(String title, String content, String url) {
         return "<!DOCTYPE html><html lang='zh-CN'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><meta name='format-detection' content='telephone=no'>" +
                 "<meta name='source-url' content='" + url + "'><title>" + title + "</title><style> * { box-sizing: border-box; } html { -webkit-text-size-adjust: 100%; } body { margin: 0; padding: 16px; background: #fff; color: #222; font-family: system-ui, sans-serif; font-size: 18px; line-height: 1.9; overflow-wrap: break-word; } .container { max-width: 800px; margin: 0 auto; } h1 { font-size: 1.3em; line-height: 1.5; margin: 0 0 1em; } @media (max-width: 600px) { body { padding: 12px 16px; font-size: 17px; line-height: 1.85; } }</style></head><body>" +
-                "<div class='container'><h1><a href='" + url + "'>" + title + "</a></h1><div class='content'>" + content + "</div></div></body></html>";
+                "<div class='container'><h1 class='pageReader'><a href='" + url + "'>" + title + "</a></h1><div class='content'>" + content + "</div></div></body></html>";
     }
 
     public static void exportWindows(@NonNull Context context, @NonNull Uri uri) {
