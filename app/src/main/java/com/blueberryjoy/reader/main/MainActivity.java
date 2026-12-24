@@ -513,10 +513,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void backward() {
-        if (WindowList.backward()) {
-            progressBar.setVisibility(View.VISIBLE);
-            textView.setText("");
-        }
+        int res = WindowList.backward();
+        if ((res & 1) != 0) progressBar.setVisibility(View.VISIBLE);
+        if ((res & 2) != 0) textView.setText("");
     }
 
     private void listViewShow() {
@@ -1338,8 +1337,8 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onLongClick(@NonNull String url, int position, boolean isPrivate) {
-                WindowList.createAndInsert(url, 0, position, false, isPrivate);
+            public void onLongClick(@NonNull String url, Window parent, boolean isPrivate) {
+                WindowList.createAndInsertPopup(url, parent, isPrivate);
                 Message.toastMSG(getString(R.string.message_text_link_opened));
             }
 

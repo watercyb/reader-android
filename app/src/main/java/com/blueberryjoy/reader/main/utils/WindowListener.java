@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import androidx.annotation.NonNull;
 
 import com.blueberryjoy.reader.main.webview.MyWebView;
+import com.blueberryjoy.reader.main.window.Window;
 
 public interface WindowListener {
     void onProgressChanged(int newProgress);
@@ -25,7 +26,7 @@ public interface WindowListener {
 
     void onReceivedSslError(String url);
 
-    void onLongClick(String url, int position, boolean isPrivate);
+    void onLongClick(String url, Window parent, boolean isPrivate);
 
     void onWindowNumberChanged(int number);
 

@@ -2,6 +2,7 @@ package com.blueberryjoy.reader.main.window;
 
 import android.graphics.Bitmap;
 import android.os.CountDownTimer;
+import android.os.Message;
 import android.webkit.WebView;
 
 import androidx.annotation.NonNull;
@@ -111,22 +112,33 @@ public class WindowList {
         return window.getRecyclerViewNode();
     }
 
-    @NonNull
-    public static Window createAndInsertPopup(@NonNull android.os.Message resultMsg, int insertIdx, boolean isPrivate) {
+    public static void createAndInsertPopup(@NonNull Message resultMsg, Window parent, boolean isPrivate) {
         MyWebView webView = createWebView(isPrivate);
-
         ((WebView.WebViewTransport) resultMsg.obj).setWebView(webView);
         resultMsg.sendToTarget();
-
         int position = list.isEmpty() ? 0 : list.get(list.size() - 1).getPosition() + 1000;
         Window window = new Window(webView, "about:newtab", 0, isPrivate, position);
+        window.setParent(parent);
+        int insertIdx = WindowList.getWindowPosition(parent) + 1;
         if (insertIdx < 0 || insertIdx > list.size())
             insertIdx = list.size();
         list.add(insertIdx, window);
         resetListIdx();
         if (list.size() > 1) setCurrentWindow(insertIdx);
         WindowList.onWindowNumberChanged(list.size());
-        return window;
+    }
+
+    public static void createAndInsertPopup(@NonNull String url, Window parent, boolean isPrivate) {
+        MyWebView webView = createWebView(isPrivate);
+        int position = list.isEmpty() ? 0 : list.get(list.size() - 1).getPosition() + 1000;
+        Window window = new Window(webView, url, 0, isPrivate, position);
+        window.setParent(parent);
+        int insertIdx = WindowList.getWindowPosition(parent) + 1;
+        if (insertIdx < 0 || insertIdx > list.size())
+            insertIdx = list.size();
+        list.add(insertIdx, window);
+        resetListIdx();
+        WindowList.onWindowNumberChanged(list.size());
     }
 
     @NonNull
@@ -296,8 +308,9 @@ public class WindowList {
         return currentWindow != null && currentWindow.forward();
     }
 
-    public static boolean backward() {
-        return currentWindow != null && currentWindow.backward();
+    public static int backward() {
+        if (currentWindow == null) return 0;
+        return currentWindow.backward();
     }
 
     public static boolean canGoForward() {
@@ -486,8 +499,8 @@ public class WindowList {
         if (WindowListener != null) WindowListener.onReceivedSslError(url);
     }
 
-    public static void onLongClick(String url, int position, boolean isPrivate) {
-        if (WindowListener != null) WindowListener.onLongClick(url, position, isPrivate);
+    public static void onLongClick(String url, Window parent, boolean isPrivate) {
+        if (WindowListener != null) WindowListener.onLongClick(url, parent, isPrivate);
     }
 
     public static void onWindowNumberChanged(int number) {

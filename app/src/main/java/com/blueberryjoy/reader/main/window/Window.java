@@ -617,11 +617,11 @@ public class Window {
 
             @Override
             public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, @NonNull android.os.Message resultMsg) {
-                if (!isCurrentWindow) return true;
+                if (!isCurrentWindow) return false;
                 if (!isUserGesture) {
                     Snackbar snackbar = Snackbar.make(webView, App.Companion.getAppContext().getString(R.string.window_popup_blocked_text), Snackbar.LENGTH_LONG).setAction(App.Companion.getAppContext().getString(R.string.window_popup_blocked_button), v -> {
-                        Window child = WindowList.createAndInsertPopup(resultMsg, WindowList.getWindowPosition(Window.this) + 1, isPrivate);
-                        child.setParent(Window.this);
+                        if (isCurrentWindow)
+                            WindowList.createAndInsertPopup(resultMsg, Window.this, isPrivate);
                     });
 
                     View snackbarView = snackbar.getView();
@@ -650,18 +650,15 @@ public class Window {
 
                     snackbar.show();
                 } else {
-                    Window child = WindowList.createAndInsertPopup(resultMsg, WindowList.getWindowPosition(Window.this) + 1, isPrivate);
-                    child.setParent(Window.this);
+                    WindowList.createAndInsertPopup(resultMsg, Window.this, isPrivate);
                 }
                 return true;
             }
 
             @Override
             public void onCloseWindow(WebView webview) {
-                if (webview == Window.this.webView) {
-                    WindowList.removeWindow(Window.this, parent);
-                    remove();
-                }
+                if (webview == Window.this.webView)
+                    closeWindow();
             }
         });
 
@@ -693,7 +690,10 @@ public class Window {
         webView.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> JavaScriptHandler.updateWindowHeight(webView));
 
         webView.setOnLongClickListener(v -> {
-            if (webView.hasNoUrl()) return true;
+            if (webView.hasNoUrl()) {
+                skipNextLongClick = false;
+                return true;
+            }
             if (skipNextLongClick || webView.hasNoUrl()) {
                 skipNextLongClick = false;
                 return false;
@@ -890,17 +890,24 @@ public class Window {
         return true;
     }
 
-    public boolean backward() {
-        if (!isCurrentWindow || !webView.canGoBack()) return false;
-        if (isReading) WindowList.readerPause();
-        WindowList.onReadingModeSwitchingRequired(false);
-        isLoadedText = false;
-        WindowList.onLoadedTextStateChanged(false);
-        WindowList.onResetTextBoxRequired();
-        setLoadingState(2);
-        clearReadingArr();
-        webView.goBack();
-        return true;
+    public int backward() {
+        if (!isCurrentWindow) return 0;
+        if (webView.canGoBack()) {
+            if (isReading) WindowList.readerPause();
+            WindowList.onReadingModeSwitchingRequired(false);
+            isLoadedText = false;
+            WindowList.onLoadedTextStateChanged(false);
+            WindowList.onResetTextBoxRequired();
+            setLoadingState(2);
+            clearReadingArr();
+            webView.goBack();
+            return 3;
+        } else if (parent != null) {
+            closeWindow();
+            return 2;
+        } else {
+            return 0;
+        }
     }
 
     public void download(boolean isAppending) {
@@ -1085,7 +1092,7 @@ public class Window {
         }
         if (link != null && !link.isEmpty()) {
             menuView.findViewById(R.id.textOpenNewWindow).setOnClickListener(view -> {
-                WindowList.onLongClick(link, WindowList.getWindowPosition(this) + 1, isPrivate);
+                WindowList.onLongClick(link, Window.this, isPrivate);
                 popupWindow.dismiss();
             });
             menuView.findViewById(R.id.textOpenChrome).setOnClickListener(view -> {
@@ -1115,6 +1122,11 @@ public class Window {
 
     public void setParent(@Nullable Window window) {
         parent = window;
+    }
+
+    private void closeWindow() {
+        WindowList.removeWindow(Window.this, parent);
+        remove();
     }
 
     //Debug playNextPage
