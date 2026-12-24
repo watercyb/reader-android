@@ -22,9 +22,7 @@ public class ContentText {
         // 2. Compress repeated sequences separated by delimiters.
         s = replaceSeparatedSequences(s, threshold, Pattern.compile(String.format("(.{2,}?)(?:[,，、\\s]+\\1){%s,}", threshold - 1), Pattern.DOTALL));
 
-        s = stripIfOnlyPunctuation(s);
-
-        return s;
+        return stripIfOnlyPunctuation(s);
     }
 
     @NonNull
