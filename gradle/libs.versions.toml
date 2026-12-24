@@ -20,6 +20,7 @@ extensionMediasession = "2.19.1"
 volley = "1.2.1"
 nestedwebview = "0.22"
 kotlin = "2.5.0"
+ksp = "2.3.15"
 lifecycleRuntimeKtx = "2.11.1"
 nestedscrollwebview = "0.2.0"
 googleServices = "4.6.0"
@@ -85,4 +86,5 @@ kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
