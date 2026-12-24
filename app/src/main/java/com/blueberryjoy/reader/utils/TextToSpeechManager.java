@@ -10,7 +10,6 @@ import androidx.annotation.Nullable;
 import com.blueberryjoy.reader.App;
 import com.blueberryjoy.reader.main.message.MessageReader;
 import com.blueberryjoy.reader.main.message.MessageSender;
-import com.blueberryjoy.reader.main.utils.ContentText;
 import com.blueberryjoy.reader.main.utils.ContentTextNew;
 import com.blueberryjoy.reader.settings.ReaderSettings;
 

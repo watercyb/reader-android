@@ -103,7 +103,7 @@ public final class ContentTextNew {
         int firstDelimiterStart = start;
         while (firstDelimiterStart < text.length()) {
             int codePoint = text.codePointAt(firstDelimiterStart);
-            if (codePoint == ',' || codePoint == '\uFF0C' || codePoint == '\u3001'
+            if (codePoint == ',' || codePoint == '，' || codePoint == '、'
                     || Character.isWhitespace(codePoint)) break;
             firstDelimiterStart += Character.charCount(codePoint);
         }
@@ -154,7 +154,7 @@ public final class ContentTextNew {
         int cursor = start;
         while (cursor < text.length()) {
             int codePoint = text.codePointAt(cursor);
-            if (codePoint != ',' && codePoint != '\uFF0C' && codePoint != '\u3001'
+            if (codePoint != ',' && codePoint != '，' && codePoint != '、'
                     && !Character.isWhitespace(codePoint)) break;
             cursor += Character.charCount(codePoint);
         }
