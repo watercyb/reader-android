@@ -24,7 +24,7 @@ class HistoryTrie {
     }
 
     fun addAll(historyTokenMap: HashMap<String, ArrayList<HistoryUrl>>) {
-        for ((token, list) in historyTokenMap.entries) {
+        for ([token, list] in historyTokenMap.entries) {
             insert(token, list)
         }
     }

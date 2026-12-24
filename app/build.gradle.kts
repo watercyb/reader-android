@@ -28,8 +28,8 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-        versionCode = 26120201
-        versionName = "1.6.4"
+        versionCode = 26122101
+        versionName = "1.7.0"
     }
 
     testOptions {
@@ -116,7 +116,7 @@ dependencies {
     annotationProcessor(libs.androidx.room.compiler)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
-    testImplementation("androidx.test:core-ktx:1.7.0")
+    testImplementation(libs.androidx.core.ktx)
     testImplementation(libs.androidx.junit.ktx)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
@@ -127,7 +127,7 @@ dependencies {
     debugImplementation(libs.ui.tooling)
     implementation(libs.rxjava)
     implementation(libs.rxandroid)
-    implementation(libs.kotlin.metadata.jvm)
+    annotationProcessor(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.webkit)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.jsoup)

@@ -150,8 +150,8 @@ internal fun VoicePickerContent(
             ) {
                 items(
                     groupedRows,
-                    key = { (category, row) -> row?.let { "voice-${it.index}" } ?: "header-$category" }
-                ) { (category, row) ->
+                    key = { [category, row] -> row?.let { "voice-${it.index}" } ?: "header-$category" }
+                ) { [category, row] ->
                     if (row == null) {
                         Row(
                             modifier = Modifier
